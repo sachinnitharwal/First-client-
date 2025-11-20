@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Supabase App</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+
+    <div class="container">
+        <h2>🔒 Admin Login</h2>
+        <form id="login-form">
+            <input type="email" id="email" placeholder="Admin Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit">Log In</button>
+            <div id="error-message" class="error-message"></div>
+        </form>
+    </div>
+
+    <script type="module">
+        import { signIn, checkAuthAndRedirect } from './app.js'; 
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuthAndRedirect(false, 'login.html'); 
+        });
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.textContent = ''; 
+
+            const result = await signIn(email, password);
+
+            if (!result.success) {
+                errorDiv.textContent = 'Login failed: ' + result.error;
+            }
+        });
+    </script>
+</body>
+</html>

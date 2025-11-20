@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Notes</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+
+    <div class="notes-container">
+        <h2>📝 Public Notes & Files</h2>
+        <p>This is what users can see.</p>
+        <div id="notes-list">
+            Loading notes...
+        </div>
+    </div>
+
+    <script type="module">
+        import { supabase } from './app.js'; 
+
+        async function loadNotes() {
+            const notesList = document.getElementById('notes-list');
+
+            // 1. Fetch data from the 'notes' table
+            const { data: notes, error } = await supabase
+                .from('notes')
+                .select('*')
+                .order('id', { ascending: false }); 
+
+            if (error) {
+                notesList.innerHTML = `<p class="error-message">Error loading notes: ${error.message}</p>`;
+                console.error(error);
+                return;
+            }
+
+            if (notes.length === 0) {
+                notesList.innerHTML = '<p>No notes have been uploaded yet.</p>';
+                return;
+            }
+
+            // 2. Render notes/files
+            notesList.innerHTML = '';
+            notes.forEach(note => {
+                const noteElement = document.createElement('div');
+                noteElement.classList.add('note-item');
+                
+                // Simple check for image extension to display it
+                const isImage = note.file_url.match(/\.(jpeg|jpg|gif|png|webp)$/i);
+
+                noteElement.innerHTML = `
+                    <h3>${note.title}</h3>
+                    ${isImage ? `<img src="${note.file_url}" alt="${note.title}">` : '<p>File available for download.</p>'}
+                    <a href="${note.file_url}" target="_blank">View / Download File</a>
+                `;
+                notesList.appendChild(noteElement);
+            });
+        }
+
+        loadNotes();
+    </script>
+</body>
+</html>

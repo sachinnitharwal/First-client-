@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Aman Joshi</title>
+
+<style>
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;   /* prevents overflow */
+  }
+
+  html, body{
+    width:100%;
+    overflow-x:hidden;       /* hard stop horizontal scroll */
+    background:#0d1117;
+    font-family:Arial;
+    color:white;
+  }
+
+  /* NAVBAR */
+  .navbar{
+    width:100%;
+    background:#111827;
+    padding:10px 14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+
+  /* LOGO */
+  .logo-area{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    max-width:80%;           /* prevents stretching */
+    overflow:hidden;
+  }
+
+  .logo-area svg{
+    width:35px;
+    height:35px;
+    flex-shrink:0;           /* stops forcing layout wider */
+  }
+
+  .logo-text{
+    font-size:18px;
+    font-weight:bold;
+    white-space:nowrap;      /* keeps text in one line */
+  }
+
+  /* MENU BUTTON */
+  .menu-btn{
+    font-size:26px;
+    background:none;
+    border:none;
+    color:white;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+
+  /* MOBILE MENU */
+  .menu{
+    display:none;
+    flex-direction:column;
+    background:#111827;
+    padding:10px 14px;
+  }
+
+  .menu a{
+    color:white;
+    text-decoration:none;
+    padding:8px 0;
+    font-size:16px;
+  }
+  .slider-container{
+  width:80%;
+  max-width:600px;
+  margin:20px auto;
+  overflow:hidden;
+  border-radius:12px;
+}
+
+.slider{
+  display:flex;
+  transition:0.4s ease;
+}
+
+.slider img{
+  width:100%;
+  flex-shrink:0;
+  border-radius:12px;
+}
+
+.slider-btns{
+  text-align:center;
+  margin-top:10px;
+}
+
+.slider-btns button{
+  width:12px;
+  height:12px;
+  margin:4px;
+  border-radius:50%;
+  border:none;
+  background:#555;
+  cursor:pointer;
+}
+
+.slider-btns .active{
+  background:#60A5FA;
+}
+
+.services-section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.services-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text);
+}
+
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+  padding: 10px;
+}
+
+.service-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.service-card p {
+  color: var(--text);
+  opacity: 0.8;
+  font-size: 0.95rem;
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+<div class="navbar">
+  <div class="logo-area">
+
+    <!-- SVG Logo -->
+    <svg viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="45" stroke="#60A5FA" stroke-width="6"/>
+      <text x="50" y="58" font-size="34" text-anchor="middle" fill="#60A5FA" font-family="Arial" font-weight="bold">T</text>
+      <text x="72" y="72" font-size="22" text-anchor="middle" fill="#60A5FA" font-family="Arial">AJ</text>
+    </svg>
+
+    <span class="logo-text">Team Aman Joshi</span>
+  </div>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="menu" id="mobileMenu">
+  <a href="#">Home</a>
+  <a href="notes.html">Notes</a>
+  <a href="login.html">admin login</a>
+  <a href="#">Contact</a>
+</div>
+
+<script>
+function toggleMenu() {
+  const m = document.getElementById("mobileMenu");
+  m.style.display = m.style.display === "flex" ? "none" : "flex";
+}
+</script>
+<!-- SLIDER -->
+<div class="slider-container">
+  <div class="slider" id="slider">
+    <img src="https://plus.unsplash.com/premium_photo-1682091970670-61386ad9768e?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+    <img src="https://plus.unsplash.com/premium_photo-1682091973245-de2350230f95?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1pbi1zYW1lLXNlcmllc3wxfHx8ZW58MHx8fHx8">
+    <img src="https://plus.unsplash.com/premium_photo-1686730540277-c7e3a5571553?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+    <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"/>
+  </div>
+</div>
+
+<div class="slider-btns" id="dots">
+  <button onclick="goToSlide(0)" class="active"></button>
+  <button onclick="goToSlide(1)"></button>
+  <button onclick="goToSlide(2)"></button>
+  <button onclick="goToSlide(3)"></button>
+</div>
+
+<!-- JS -->
+<script>
+let currentSlide = 0;
+const slider = document.getElementById("slider");
+const dots = document.querySelectorAll("#dots button");
+
+function goToSlide(n){
+  currentSlide = n;
+  slider.style.transform = `translateX(-${n * 100}%)`;
+  dots.forEach(d => d.classList.remove("active"));
+  dots[n].classList.add("active");
+}
+
+setInterval(()=>{
+  currentSlide = (currentSlide + 1) % 4;
+  goToSlide(currentSlide);
+}, 4000);
+</script>
+<section class="services-section">
+  <h2 class="services-title">Our Services</h2>
+
+  <div class="services-container">
+
+    <div class="service-card">
+      <div class="icon">📚</div>
+      <h3>Study Materials</h3>
+      <p>High-quality notes, PYQs, and PDFs for all semesters.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="icon">📝</div>
+      <h3>Exam Updates</h3>
+      <p>Get latest notices, exam patterns & syllabus changes.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="icon">💻</div>
+      <h3>Projects & Codes</h3>
+      <p>Frontend, scripts, and coding help for students.</p>
+    </div>
+
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Upload</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+
+    <div class="container">
+        <h2>🛠️ Admin Panel</h2>
+        <p>Upload files that will appear on the user notes page.</p>
+
+        <form id="upload-form">
+            <input type="text" id="note-title" placeholder="Note Title (e.g., Image of the Day)" required>
+            <input type="file" id="note-file" required>
+            <button type="submit">Upload & Save Note</button>
+        </form>
+
+        <div id="upload-status"></div>
+        <button onclick="logout()">Log Out</button>
+    </div>
+
+    <script type="module">
+        import { supabase, checkAuthAndRedirect, signOut } from './app.js';
+
+        // Redirect to login.html if not authenticated
+        const session = await checkAuthAndRedirect(true, 'login.html');
+
+        // Global logout function
+        window.logout = signOut;
+
+        document.getElementById('upload-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = document.getElementById('note-file');
+            const titleInput = document.getElementById('note-title');
+            const file = fileInput.files[0];
+            const title = titleInput.value;
+            const statusDiv = document.getElementById('upload-status');
+            statusDiv.textContent = 'Uploading...';
+
+            if (!file) {
+                statusDiv.textContent = 'Please select a file.';
+                return;
+            }
+
+            // 1. Upload File to Storage (USING YOUR BUCKET: 'notes')
+            const fileExtension = file.name.split('.').pop();
+            const path = `public/${Date.now()}-${Math.random().toString(36).substring(2, 9)}.${fileExtension}`;
+
+            const { data: uploadData, error: uploadError } = await supabase.storage
+                .from('notes') 
+                .upload(path, file, {
+                    cacheControl: '3600',
+                    upsert: false
+                });
+
+            if (uploadError) {
+                statusDiv.textContent = 'Upload failed: ' + uploadError.message;
+                console.error(uploadError);
+                return;
+            }
+
+            // 2. Get Public URL (USING YOUR BUCKET: 'notes')
+            const { data: { publicUrl } } = supabase.storage.from('notes').getPublicUrl(uploadData.path); 
+
+            // 3. Insert metadata (URL and Title) into a Postgres Table
+            const { error: insertError } = await supabase
+                .from('notes') 
+                .insert([{
+                    title: title,
+                    file_url: publicUrl
+                }]);
+
+            if (insertError) {
+                statusDiv.textContent = 'Failed to save note data: ' + insertError.message;
+                console.error(insertError);
+                return;
+            }
+
+            statusDiv.textContent = '✅ File uploaded and Note saved successfully!';
+            titleInput.value = ''; 
+            fileInput.value = '';
+        });
+    </script>
+</body>
+</html>
